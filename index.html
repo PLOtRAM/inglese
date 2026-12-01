@@ -26,17 +26,17 @@
 :root{
   --bg:#f1f3f8; --surface:#ffffff; --surface2:#e7ebf2; --fg:#121a26; --muted:#566273; --line:#d9dfe9;
   /* tema chiaro: le tinte sono le stesse di prima, solo un po' più scure, per leggere bene anche con il sole (contrasto almeno 4,5 : 1 su scheda, sfondo e pillole) */
-  --sem:#09766a; --quo:#a0550d; --tec:#4f52cc; --gold:#8b6200; --ok:#24783a; --warn:#a94f18; --on:#ffffff;
+  --sem:#09766a; --quo:#a0550d; --tec:#4f52cc; --gold:#8b6200; --ok:#24783a; --h1:#9fd8aa; --h2:#4cae66; --h3:#1b6631; --warn:#a94f18; --on:#ffffff;
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0c1117; --surface:#151c25; --surface2:#202a36; --fg:#e8eef5; --muted:#94a2b3; --line:#2a3543;
-  --sem:#35c9b6; --quo:#f2a742; --tec:#9498f8; --gold:#f0c24a; --ok:#5cc274; --warn:#ef8b4f; --on:#0c1117; color-scheme:dark}}
+  --sem:#35c9b6; --quo:#f2a742; --tec:#9498f8; --gold:#f0c24a; --ok:#5cc274; --h1:#24553a; --h2:#3c9a58; --h3:#86e597; --warn:#ef8b4f; --on:#0c1117; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0c1117; --surface:#151c25; --surface2:#202a36; --fg:#e8eef5; --muted:#94a2b3; --line:#2a3543;
-  --sem:#35c9b6; --quo:#f2a742; --tec:#9498f8; --gold:#f0c24a; --ok:#5cc274; --warn:#ef8b4f; --on:#0c1117; color-scheme:dark}
+  --sem:#35c9b6; --quo:#f2a742; --tec:#9498f8; --gold:#f0c24a; --ok:#5cc274; --h1:#24553a; --h2:#3c9a58; --h3:#86e597; --warn:#ef8b4f; --on:#0c1117; color-scheme:dark}
 *{box-sizing:border-box;touch-action:pan-x pan-y}
 html,body{height:100%;margin:0;touch-action:pan-x pan-y}   /* niente zoom con due dita o doppio tocco */
 [hidden]{display:none!important}
@@ -175,7 +175,6 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
 .word .prop{display:grid;gap:8px;padding:10px 12px;border-radius:var(--r-m,12px);background:color-mix(in srgb,var(--tec) 8%,var(--surface));border:1px dashed color-mix(in srgb,var(--tec) 45%,var(--line))}
 .fc-t .sens{justify-items:center;text-align:center;margin-top:8px}
 .fc-t .exm{border:0;padding:0;margin:0}
-.pillar{display:grid;gap:6px}
 #w-autonote button{margin:4px 6px 0 0}
 .chips button.t-sem[aria-pressed=true]{background:var(--sem);border-color:var(--sem)}
 .chips button.t-quo[aria-pressed=true]{background:var(--quo);border-color:var(--quo)}
@@ -247,13 +246,18 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
 .wd .col i{display:block;width:100%}
 .wd .col u{position:absolute;left:0;right:0;border-top:2px dashed var(--muted)}
 .wd.today{color:var(--fg);font-weight:700}
-.heat{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
-.heat span{aspect-ratio:1;border-radius:2px;background:var(--surface2);max-width:100%}
-.heat .h1{background:color-mix(in srgb,var(--ok) 30%,var(--surface2))}
-.heat .h2{background:color-mix(in srgb,var(--ok) 65%,var(--surface2))}
-.heat .h3{background:var(--ok)}
+.heat,.heatm{display:grid;column-gap:1px}
+.heat{grid-template-rows:repeat(7,auto);grid-auto-flow:column;row-gap:1px}
+.heat span{aspect-ratio:5/6;border-radius:1px;background:var(--surface2)}
+.heat b{height:0;align-self:center;display:flex;align-items:center;font-size:7px;font-weight:700;color:var(--muted)}
+.heatm{font-size:8px;line-height:1.3;color:var(--muted);margin-bottom:2px}
+.heatm span{white-space:nowrap}
+.heat .h1{background:var(--h1)}
+.heat .h2{background:var(--h2)}
+.heat .h3{background:var(--h3)}
+.heat .out{visibility:hidden}
 .heat .fut{opacity:.35}
-.heat .now{outline:1px solid var(--fg);outline-offset:1px}
+.heat .now{outline:1px solid var(--fg)}
 .legend{display:flex;gap:12px;font-size:.8rem;color:var(--muted);flex-wrap:wrap;align-items:center}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -420,7 +424,6 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
     </div>
   </header>
     <button type="button" class="banner" id="nosave" hidden></button>
-        <section class="card" id="report" aria-label="Report del mattino" hidden></section>
     <section class="card hero" aria-labelledby="h-goal">
       <div class="goalrow">
         <div>
@@ -449,6 +452,8 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
       <h2 id="h-now">Cosa metti su oggi</h2>
       <div class="plist" id="now"></div>
     </section>
+
+    <section class="card" id="report" aria-label="Report del mattino" hidden></section>
 
 
     <details class="fold" id="setup">
@@ -492,8 +497,6 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
         <label>Parola in inglese<input type="text" id="w-word" placeholder="es. mortgage" autocomplete="off" autocapitalize="off"></label>
         <label>Traduzione<input type="text" id="w-tr" placeholder="più significati separati da ;" autocomplete="off"></label>
         <label class="full">Esempio<textarea id="w-ex" rows="2" placeholder="una riga per esempio: frase in inglese | traduzione"></textarea></label>
-        <input type="hidden" id="w-src">
-        <div class="full pillar"><span class="hint">Da quale dei tre? (facoltativo)</span><div class="chips" id="srcchips" role="group" aria-label="Pilastro"></div></div>
         <div class="row full">
           <button type="submit" class="btn solid" id="w-save">Aggiungi parola</button>
           <button type="button" class="btn" id="w-auto">Proponi traduzione ed esempio</button>
@@ -545,9 +548,9 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
     </section>
 
     <section class="card" aria-labelledby="h-heat">
-      <h2 id="h-heat">Ultime 26 settimane</h2>
-      <div class="heat" id="heat"></div>
-      <div class="legend"><span><i class="h1" style="background:color-mix(in srgb,var(--ok) 30%,var(--surface2))"></i>qualcosa</span><span><i style="background:color-mix(in srgb,var(--ok) 65%,var(--surface2))"></i>minimo (15′ per tipo)</span><span><i style="background:var(--ok)"></i>obiettivo</span></div>
+      <h2 id="h-heat">Quest’anno</h2>
+      <div><div class="heatm" id="heatm" aria-hidden="true"></div><div class="heat" id="heat"></div></div>
+      <div class="legend"><span><i style="background:var(--surface2)"></i>niente</span><span><i style="background:var(--h1)"></i>qualcosa</span><span><i style="background:var(--h2)"></i>minimo (15′ per tipo)</span><span><i style="background:var(--h3)"></i>obiettivo</span></div>
     </section>
 
     <section aria-labelledby="h-last" class="sec">
@@ -1120,7 +1123,7 @@ function renderQuiz(){
   }
   const w = ws.find(x => x.id===quiz.queue[0]), step = quiz.steps[w.id];
   box.append(el('div',{class:'hint mono'}, quiz.queue.length+' rimaste · '+quiz.done+' fatte'),
-    el('div',{class:'fc'}, el('div',{class:'fc-w'}, revIt ? senses(w).meanings.join(' · ') : w.w), w.src ? el('span',{class:'loc'}, w.src) : null, quiz.shown ? el('div',{class:'fc-t'}, revIt ? w.w : null, revIt ? renderSenses(w, 'ex') : renderSenses(w)) : null,
+    el('div',{class:'fc'}, el('div',{class:'fc-w'}, revIt ? senses(w).meanings.join(' · ') : w.w), quiz.shown ? el('div',{class:'fc-t'}, revIt ? w.w : null, revIt ? renderSenses(w, 'ex') : renderSenses(w)) : null,
       canSpeak && (!revIt || quiz.shown) ? el('button',{type:'button', class:'ghost', onclick:()=>speak(w.w)}, 'Ascolta') : null));
   if(!quiz.shown) box.append(el('button',{type:'button', class:'show', onclick:()=>{ quiz.shown = true; renderQuiz(); }}, 'Mostra la risposta'));
   else {
@@ -1138,7 +1141,7 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- PAROLE ---------- */
-const wordsOf = () => ((state && state.words) || []).map(x => { const o = Object.assign({}, x, {w:x.w||'', t:x.t||'', ex:x.ex||'', src: pillarOf(x.src!=null ? x.src : (x.ctx||'')), got:!!x.got}); delete o.ctx; return o; });
+const wordsOf = () => ((state && state.words) || []).map(x => { const o = Object.assign({}, x, {w:x.w||'', t:x.t||'', ex:x.ex||'', got:!!x.got}); delete o.ctx; delete o.src; return o; });
 const fmtDay = d => d ? new Date(d+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'}) : '';
 /* Significati numerati (se più d'uno), ognuno con il suo esempio; senza abbinamento, prima i significati e poi gli esempi. */
 const exEl = x => el('p',{class:'exm'}, el('span',{class:'en'}, x.e), x.i ? el('span',{class:'it'}, x.i) : null);
@@ -1237,14 +1240,12 @@ function fixWord(id, newWord){
 function renderWords(){
   const all = wordsOf(), learned = all.filter(w => w.got).length;
   $('wcount').textContent = all.length ? all.length+(all.length===1?' parola':' parole')+' · '+learned+' imparate' : '';
-  const sc = $('srcchips'); sc.textContent = '';
-  PILLARS.forEach(s => sc.append(el('button',{type:'button','aria-pressed':String($('w-src').value===s), class:'t-'+({Semplificato:'sem',Quotidiano:'quo',Tecnico:'tec'})[s], onclick:()=>{ $('w-src').value = $('w-src').value===s ? '' : s; renderWords(); }}, s)));
   const fb = $('wfilter'); fb.textContent = '';
   [['all','Tutte'],['todo','Da imparare'],['got','Imparate']].forEach(([k,l]) => fb.append(el('button',{type:'button','aria-pressed':String(wFilter===k), onclick:()=>{ wFilter = k; renderWords(); }}, l)));
   $('w-hide').setAttribute('aria-pressed', String(hideTr));
   $('w-hide').textContent = hideTr ? 'Mostra traduzioni' : 'Nascondi traduzioni';
   const q = $('w-q').value.trim().toLowerCase();
-  const list = all.filter(w => (wFilter==='all' || (wFilter==='got')===w.got) && (!q || (w.w+' '+w.t+' '+w.ex+' '+w.src).toLowerCase().includes(q))).reverse();
+  const list = all.filter(w => (wFilter==='all' || (wFilter==='got')===w.got) && (!q || (w.w+' '+w.t+' '+w.ex).toLowerCase().includes(q))).reverse();
   const ul = $('words'); ul.textContent = '';
   if(!list.length){ ul.append(el('li',{class:'empty'}, all.length ? 'Nessuna parola con questo filtro.' : 'Ancora nessuna parola. Aggiungi la prima qui sopra: parola, traduzione se la sai, e da dove viene.')); return; }
   const put = (ws, ev) => saveState({words: ws}, ev);
@@ -1263,7 +1264,7 @@ function renderWords(){
         ...w.maybe.map(s => el('button',{type:'button', onclick:()=>fixWord(w.id, s)}, s)),
         el('button',{type:'button', onclick:()=>{ put(all.map(x => { if(x.id!==w.id) return x; const o = Object.assign({}, x, {chk:1}); delete o.maybe; return o; }), 'ortografia confermata: '+w.w); autoPropose(w.id, w.w); }}, 'È giusta così'))) : null,
       tr,
-      el('div',{class:'meta'}, w.src ? el('span',{class:'loc'}, w.src) : null, el('span',{}, fmtDay(w.date)),
+      el('div',{class:'meta'}, el('span',{}, fmtDay(w.date)),
         w.t && !w.got ? el('span',{}, !w.due ? '· nuova' : w.due<=TODAY ? '· da ripassare oggi' : '· ripasso tra '+fmtIvl(daysBetween(TODAY,w.due))) : null,
         el('div',{class:'acts'},
           el('button',{type:'button', onclick:()=>{ put(all.map(x => x.id===w.id ? Object.assign({},x,{got:!x.got}) : x), (w.got ? 'parola rimessa nel ripasso: ' : 'parola segnata come saputa: ')+w.w); if(!w.got) toast('“'+w.w+'” imparata: esce dal ripasso'); }}, w.got ? 'Rimetti nel ripasso' : 'La so già'),
@@ -1273,30 +1274,29 @@ function renderWords(){
   });
 }
 function startEdit(w){
-  editId = w.id; $('w-word').value = w.w; $('w-tr').value = w.t; $('w-ex').value = w.ex || ''; $('w-src').value = w.src; $('w-autonote').hidden = true; renderWords();
+  editId = w.id; $('w-word').value = w.w; $('w-tr').value = w.t; $('w-ex').value = w.ex || ''; $('w-autonote').hidden = true; renderWords();
   $('w-save').textContent = 'Salva modifiche'; $('w-cancel').hidden = false; $('h-addw').textContent = 'Modifica parola';
   $('h-addw').scrollIntoView({block:'start'}); (w.t ? $('w-word') : $('w-tr')).focus();
 }
 function endEdit(){
-  editId = null; $('w-word').value = ''; $('w-tr').value = ''; $('w-ex').value = ''; $('w-src').value = ''; $('w-autonote').hidden = true;
+  editId = null; $('w-word').value = ''; $('w-tr').value = ''; $('w-ex').value = ''; $('w-autonote').hidden = true;
   $('w-save').textContent = 'Aggiungi parola'; $('w-cancel').hidden = true; $('h-addw').textContent = 'Nuova parola';
 }
 $('w-cancel').onclick = () => { endEdit(); renderWords(); };
 $('wform').onsubmit = e => {
   e.preventDefault();
-  const w = $('w-word').value.trim(), t = $('w-tr').value.trim(), ex = $('w-ex').value.trim(), src = $('w-src').value.trim();
+  const w = $('w-word').value.trim(), t = $('w-tr').value.trim(), ex = $('w-ex').value.trim();
   if(!w) return $('w-word').focus();
   let ws = wordsOf();
   const id = editId || Date.now().toString(36);
-  if(editId) ws = ws.map(x => { if(x.id!==editId) return x; const o = Object.assign({}, x, {w, t, ex, src}); delete o.maybe; if(t) delete o.prop; return o; });      // l'hai riscritta tu: i vecchi suggerimenti non valgono più
-  else ws = ws.slice(-499).concat({id, w, t, ex, src, date: TODAY, got:false});
+  if(editId) ws = ws.map(x => { if(x.id!==editId) return x; const o = Object.assign({}, x, {w, t, ex}); delete o.maybe; if(t) delete o.prop; return o; });      // l'hai riscritta tu: i vecchi suggerimenti non valgono più
+  else ws = ws.slice(-499).concat({id, w, t, ex, date: TODAY, got:false});
   const edited = !!editId; endEdit();
   saveState({words: ws}, (edited ? 'parola modificata: ' : 'parola aggiunta: ')+w+(t ? ' = '+t : '')); if(document.activeElement) document.activeElement.blur();
   if(!t) autoCheck(id, w);      // senza traduzione: controllo la scrittura e cerco la traduzione, da controllare nell'elenco
   const b = $('w-save'); b.textContent = '✓ '+(edited ? 'Aggiornata' : 'Aggiunta'); b.classList.add('ok');
   setTimeout(() => { b.classList.remove('ok'); if(!editId) b.textContent = 'Aggiungi parola'; }, 1300);
 };
-// la traduzione si aggiunge dopo, dalla vista Parole; la provenienza è il podcast in corso
 const sheet = $('sheet'), vv = window.visualViewport;
 // Su iPhone la tastiera copre il fondo della pagina senza ridimensionarla: il foglio segue l'area davvero visibile, così sta sopra la tastiera.
 const fitSheet = () => {
@@ -1316,7 +1316,7 @@ $('qform').onsubmit = e => {
   // senza la chiave la parola resterebbe solo in questa copia (per esempio se il link si apre in Safari invece che dall'icona nella Home): meglio dirlo che perderla
   if(!token){ const m = $('sheet-msg'); m.textContent = 'Questa copia dell’app non è collegata ai tuoi dati: la parola non verrebbe salvata. Aprila dall’icona nella Home.'; m.hidden = false; return; }
   const id = Date.now().toString(36);
-  saveState({words: wordsOf().slice(-499).concat({id, w, t:'', ex:'', src:'', date: TODAY, got:false})}, 'parola al volo: '+w);      // nessuna provenienza: la scegli dopo, se vuoi
+  saveState({words: wordsOf().slice(-499).concat({id, w, t:'', ex:'', date: TODAY, got:false})}, 'parola al volo: '+w);
   closeSheet(); toast('Parola aggiunta: '+w);
   autoCheck(id, w);
 };
@@ -1454,10 +1454,18 @@ function renderProgress(){
     wk.append(el('div',{class:'wd'+(r.dt===TODAY?' today':'')}, col, el('span',{}, r.n), el('span',{class:'mono'}, sum(r.v) ? sum(r.v)+'′' : '·')));
   });
 
-  // 26 settimane: una colonna per settimana, dal lunedì (in alto) alla domenica
-  const ht = $('heat'), WEEKS_HEAT = 26; ht.textContent = '';
-  for(let i=0;i<WEEKS_HEAT*7;i++){
-    const d = new Date(mon); d.setDate(d.getDate()-(WEEKS_HEAT-1)*7+i); const dt = ymd(d), v = norm(days[dt]);
+  // l'anno intero, da gennaio a dicembre: una colonna per settimana, dal lunedì (in alto) alla domenica; giorni e mesi in inglese
+  const Y = TODAY.slice(0,4), start = new Date(Y+'-01-01T12:00'); start.setDate(1-(start.getDay()+6)%7);
+  const W = Math.ceil((Math.round((new Date(Y+'-12-31T12:00')-start)/864e5)+1)/7), ht = $('heat'), hmo = $('heatm');
+  ht.textContent = ''; hmo.textContent = ''; ht.style.gridTemplateColumns = hmo.style.gridTemplateColumns = '9px repeat('+W+',minmax(0,1fr))';
+  ['M','T','W','T','F','S','S'].forEach(n => ht.append(el('b',{'aria-hidden':'true'}, n)));
+  ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((n,m) => {
+    const c = Math.floor(Math.round((new Date(Y+'-'+pad(m+1)+'-01T12:00')-start)/864e5)/7)+2, s = el('span',{}, n);
+    s.style.gridColumn = c+' / span '+Math.min(4, W+2-c); hmo.append(s);
+  });
+  for(let i=0;i<W*7;i++){
+    const d = new Date(start); d.setDate(d.getDate()+i); const dt = ymd(d), v = norm(days[dt]);
+    if(dt.slice(0,4)!==Y){ ht.append(el('span',{class:'out'})); continue; }
     const g = dt===TODAY ? goal() : (v.g || 30);
     const lvl = K.every(k => v[k]>=g) ? 3 : K.every(k => v[k]>=MIN) ? 2 : sum(v) ? 1 : 0;
     ht.append(el('span',{class:(lvl ? 'h'+lvl : '')+(dt>TODAY?' fut':'')+(dt===TODAY?' now':''), title: fmtDay(dt)+': '+sum(v)+'′'}));
@@ -1533,9 +1541,10 @@ $('nosave').onclick = () => { go('guida'); setTimeout(() => $('h-set').scrollInt
 let jollyInfo = '';
 $('p-jolly').onclick = () => toast(jollyInfo, null, 9000);
 /* ---------- VERSIONE E AGGIORNAMENTO ---------- */
-const APP_VERSION = '2026.12.01-1';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
+const APP_VERSION = '2026.12.01-2';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
 // Novità in frasi semplici: la prima voce deve avere la stessa versione di APP_VERSION (lo controlla tools/check-app.js). In Guida se ne vedono le ultime tre.
 const NOVITA = [
+  ['2026.12.01-2', ['In Progressi la griglia mostra tutto l’anno, da gennaio a dicembre, con giorni e mesi in inglese e colori più distinti.', 'Il report del mattino è in fondo a Oggi, sopra «Settimana e turno».', 'Parole: tolta la provenienza (Semplificato, Quotidiano, Tecnico).']],
   ['2026.12.01-1', ['Il ripasso delle parole è subito sotto il riquadro dei minuti, prima delle missioni.', 'In Progressi la griglia mostra 26 settimane con quadratini piccoli, una colonna per settimana.', 'Merryn: l’app propone solo gli episodi del lunedì.']],
   ['2026.11.23-1', ['Corretto un errore nelle traduzioni proposte: perdevano la «s» iniziale (uonare, uperare).']],
   ['2026.11.17-5', ['Merryn: l’app propone solo gli episodi del mercoledì (non quelli del venerdì con Stepek).']],

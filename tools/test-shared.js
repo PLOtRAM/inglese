@@ -48,9 +48,6 @@ assert.deepEqual(SN.examples[1], {e:'The situation is grave.', i:'La situazione 
 SN = S.senses({t:'Fronte', ex:'Her forehead hurt.'});
 assert.equal(SN.paired, false); assert.deepEqual(SN.examples, [{e:'Her forehead hurt.', i:''}]);
 assert.deepEqual(S.senses({}), {meanings:[], examples:[], paired:false});
-// pillarOf: i vecchi nomi diventano i tre pilastri, il resto resta senza provenienza
-assert.equal(S.pillarOf('The Office'), 'Quotidiano'); assert.equal(S.pillarOf('Peppa Pig'), 'Semplificato');
-assert.equal(S.pillarOf('Big Take'), 'Tecnico'); assert.equal(S.pillarOf('Tecnico'), 'Tecnico'); assert.equal(S.pillarOf(''), ''); assert.equal(S.pillarOf('altro'), '');
 
 // fuzz: stessi numeri dei test di Anki (rslib/src/scheduler/states/fuzz.rs): con fattore 0, 0,5 e 0,99
 [[2.5, 2, 3, 4], [7, 5, 7, 9], [17, 14, 17, 20]].forEach(([iv, a, b, c]) => assert.deepEqual([0, .5, .99].map(f => S.fuzzIvl(iv, 1, f)), [a, b, c]));

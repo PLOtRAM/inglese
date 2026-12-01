@@ -65,8 +65,6 @@ function senses(w){
   return {meanings, examples, paired: meanings.length > 1 && meanings.length === examples.length};
 }
 // Provenienza: solo i tre pilastri. I dati vecchi (Peppa Pig, The Office, nomi dei podcast) si leggono come il pilastro giusto.
-const PILLARS = ['Semplificato','Quotidiano','Tecnico'];
-const pillarOf = s => PILLARS.includes(s) ? s : s==='Peppa Pig' ? 'Semplificato' : s==='The Office' ? 'Quotidiano' : TOPICS.includes(s) || s==='Big Take' ? 'Tecnico' : '';
 /* ---------- Ripasso delle parole: l'algoritmo di Anki (scheduler classico SM-2, letto in rslib/src/scheduler/states di ankitects/anki) ----------
    Uguale ad Anki: facilità iniziale 2,5 (minimo 1,3; Di nuovo −0,2, Difficile −0,15, Facile +0,15), Difficile ×1,2, Facile ×1,3, intervallo dopo un errore 1 giorno,
    primo intervallo 1 giorno (4 con Facile), bonus per il ritardo (metà dei giorni di ritardo con Bene, tutti con Facile), regole per i ripassi in anticipo,
@@ -249,4 +247,4 @@ function achieve(days, state, today, goalToday){
   return {vals, earned, week: weekMissions(cur), weekGold: gold(cur)};
 }
 
-if(typeof module!=='undefined') module.exports = {dayQuests, DAY_QUESTS, FULL_BONUS, minsOf, streakOf, EP_LEN, advanceEp, paceOf, nextBlockLabel, LEVELS, levelOf, TRACKS, WEEK_GOALS, weekMissions, achieve, quoLabel, K, NAMES, TOPICS, nextTopic, ymd, mondayOf, WEEKS, dayPlan, planOf, pickEpIn, cleanMeanings, epTitle, epLabel, dueOf, senses, PILLARS, pillarOf, srs, fuzzIvl, fuzzSeed};
+if(typeof module!=='undefined') module.exports = {dayQuests, DAY_QUESTS, FULL_BONUS, minsOf, streakOf, EP_LEN, advanceEp, paceOf, nextBlockLabel, LEVELS, levelOf, TRACKS, WEEK_GOALS, weekMissions, achieve, quoLabel, K, NAMES, TOPICS, nextTopic, ymd, mondayOf, WEEKS, dayPlan, planOf, pickEpIn, cleanMeanings, epTitle, epLabel, dueOf, senses, srs, fuzzIvl, fuzzSeed};
