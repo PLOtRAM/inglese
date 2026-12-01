@@ -26,7 +26,7 @@
 :root{
   --bg:#f1f3f8; --surface:#ffffff; --surface2:#e7ebf2; --fg:#121a26; --muted:#566273; --line:#d9dfe9;
   /* tema chiaro: le tinte sono le stesse di prima, solo un po' più scure, per leggere bene anche con il sole (contrasto almeno 4,5 : 1 su scheda, sfondo e pillole) */
-  --sem:#09766a; --quo:#a0550d; --tec:#4f52cc; --gold:#8b6200; --ok:#24783a; --h1:#9fd8aa; --h2:#4cae66; --h3:#1b6631; --warn:#a94f18; --on:#ffffff;
+  --sem:#09766a; --quo:#a0550d; --tec:#4f52cc; --gold:#8b6200; --ok:#24783a; --h1:#9fd8aa; --h2:#3d9a57; --h3:#1b6631; --warn:#a94f18; --on:#ffffff;
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -204,20 +204,20 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
 .pod.first{border-color:var(--tec)}
 .pod b{overflow-wrap:anywhere}
 
-#piano{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;align-content:start}
-#piano::-webkit-scrollbar{display:none}
-#piano>*{width:100%;max-width:560px;margin-inline:auto}
-#piano .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-#piano .x{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;width:40px;height:40px;font-size:1.3rem;line-height:1;flex:none}
+#piano,#anno{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;align-content:start}
+#piano::-webkit-scrollbar,#anno::-webkit-scrollbar{display:none}
+#piano>*,#anno>*{width:100%;max-width:560px;margin-inline:auto}
+#piano .head,#anno .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#piano .x,#anno .x{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;width:40px;height:40px;font-size:1.3rem;line-height:1;flex:none}
 #piano .card{gap:6px;padding:12px 14px}
 #piano dl{gap:6px;font-size:.93rem}
 #piano dd{line-height:1.3}
 #piano dl.plan{grid-template-columns:104px 1fr;column-gap:10px;row-gap:5px}
 #piano dl.plan dt,#piano dl.plan dd{font-size:.88rem}
 .lab{font:inherit;font-weight:700;font-size:1.02rem;line-height:1.3;color:var(--fg);background:transparent;border:0;padding:4px 0;text-align:left;width:100%;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-#piano[hidden]{display:none}
-#piano .muted{color:var(--muted)}
-#piano h2{margin:0;font-size:1.3rem}
+#piano[hidden],#anno[hidden]{display:none}
+#piano .muted,#anno .muted{color:var(--muted)}
+#piano h2,#anno h2{margin:0;font-size:1.3rem}
 #piano dl{margin:0;display:grid;gap:10px}
 #piano dt{font-weight:700}
 #piano dd{margin:0;color:var(--muted)}
@@ -246,18 +246,28 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
 .wd .col i{display:block;width:100%}
 .wd .col u{position:absolute;left:0;right:0;border-top:2px dashed var(--muted)}
 .wd.today{color:var(--fg);font-weight:700}
-.heat,.heatm{display:grid;column-gap:1px}
-.heat{grid-template-rows:repeat(7,auto);grid-auto-flow:column;row-gap:1px}
-.heat span{aspect-ratio:5/6;border-radius:1px;background:var(--surface2)}
-.heat b{height:0;align-self:center;display:flex;align-items:center;font-size:7px;font-weight:700;color:var(--muted)}
-.heatm{font-size:8px;line-height:1.3;color:var(--muted);margin-bottom:2px}
-.heatm span{white-space:nowrap}
-.heat .h1{background:var(--h1)}
-.heat .h2{background:var(--h2)}
-.heat .h3{background:var(--h3)}
-.heat .out{visibility:hidden}
-.heat .fut{opacity:.35}
-.heat .now{outline:1px solid var(--fg)}
+.cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:2px;--c:15px;justify-content:start}
+.cal span{aspect-ratio:1;border-radius:3px;background:var(--surface2)}
+.cal b{display:flex;align-items:center;padding-right:3px;font-size:8px;font-weight:700;color:var(--muted)}
+.cal .h1{background:var(--h1)}
+.cal .h2{background:var(--h2)}
+.cal .h3{background:var(--h3)}
+.cal .out{visibility:hidden}
+.cal .fut{opacity:.35}
+.cal .now{outline:1.5px solid var(--fg);outline-offset:1px}
+.cal.big{--c:32px;gap:5px}
+.cal.big b{font-size:.75rem;padding-right:8px}
+.cal.big span{border-radius:7px;display:grid;place-items:center;font-size:.78rem;font-weight:700;color:var(--muted)}
+.cal.big .h2,.cal.big .h3{color:var(--on)}
+.cal.big .now{outline-width:2px;outline-offset:2px}
+#mese{cursor:pointer}
+#mese .hint{margin:0}
+.mesi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+.mese .mn{font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+.mese.cur .mn{color:var(--fg)}
+#anno .cal span{cursor:pointer}
+#anno{display:grid;gap:16px;align-content:start}
+#anno-info{min-height:2.6em;margin:0}
 .legend{display:flex;gap:12px;font-size:.8rem;color:var(--muted);flex-wrap:wrap;align-items:center}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -547,10 +557,11 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
       <p class="hint" id="mis-note"></p>
     </section>
 
-    <section class="card" aria-labelledby="h-heat">
-      <h2 id="h-heat">Quest’anno</h2>
-      <div><div class="heatm" id="heatm" aria-hidden="true"></div><div class="heat" id="heat"></div></div>
-      <div class="legend"><span><i style="background:var(--surface2)"></i>niente</span><span><i style="background:var(--h1)"></i>qualcosa</span><span><i style="background:var(--h2)"></i>minimo (15′ per tipo)</span><span><i style="background:var(--h3)"></i>obiettivo</span></div>
+    <section class="card" id="mese" role="button" tabindex="0" aria-label="Questo mese: tocca per vedere tutto l’anno">
+      <div class="rtitle"><span id="h-mese">Questo mese</span><span class="chev" aria-hidden="true">›</span></div>
+      <div id="cal-mese"></div>
+      <div class="legend" id="cal-legend"><span><i style="background:var(--surface2)"></i>niente</span><span><i style="background:var(--h1)"></i>qualcosa</span><span><i style="background:var(--h2)"></i>minimo (15′ per tipo)</span><span><i style="background:var(--h3)"></i>obiettivo</span></div>
+      <p class="hint">Tocca per vedere tutto l’anno</p>
     </section>
 
     <section aria-labelledby="h-last" class="sec">
@@ -755,6 +766,7 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
 <div class="toast" id="toast" role="status" hidden></div>
 
 <section id="piano" hidden aria-label="Piano di oggi"></section>
+<section id="anno" hidden aria-label="Tutto l’anno"></section>
 <script src="shared.js"></script>
 <script>
 const STEP = 5, MIN = 15;
@@ -1048,6 +1060,46 @@ function openTurno(){      // dalla notifica della sera: Oggi, con aperta la sce
   show(); [150, 600, 1500].forEach(t => setTimeout(show, t)); if(document.fonts) document.fonts.ready.then(() => setTimeout(show, 50));
   history.replaceState(null,'',location.pathname);
 }
+/* ---------- CALENDARIO: il mese in Progressi e tutto l'anno a tutto schermo ---------- */
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function dayLevel(dt){
+  const v = norm(days[dt]), g = dt===TODAY ? goal() : (v.g || 30);
+  return K.every(k => v[k]>=g) ? 3 : K.every(k => v[k]>=MIN) ? 2 : sum(v) ? 1 : 0;
+}
+// righe = giorni dal lunedì (in alto), colonne = settimane; big = card del mese: numeri dentro e niente giorni dopo oggi
+function drawMonth(Y, m, big){
+  const n = new Date(Y, m+1, 0).getDate(), off = (new Date(Y, m, 1, 12).getDay()+6)%7, W = big ? Math.ceil((off+n)/7) : 6;      // nel calendario annuale sempre 6 colonne: quadratini uguali in tutti i mesi
+  const g = el('div',{class:'cal'+(big ? ' big' : '')}); g.style.gridTemplateColumns = 'auto repeat('+W+',minmax(0,var(--c)))';
+  ['M','T','W','T','F','S','S'].forEach(x => g.append(el('b',{'aria-hidden':'true'}, x)));
+  for(let i=0;i<W*7;i++){
+    const day = i-off+1, dt = Y+'-'+pad(m+1)+'-'+pad(day);
+    if(day<1 || day>n || (big && dt>TODAY)){ g.append(el('span',{class:'out'})); continue; }
+    const lvl = dayLevel(dt);
+    g.append(el('span',{class:(lvl ? 'h'+lvl : '')+(dt>TODAY ? ' fut' : '')+(dt===TODAY ? ' now' : ''), 'data-d':dt, title:fmtDay(dt)+': '+sum(norm(days[dt]))+'′'}, big ? String(day) : ''));
+  }
+  return g;
+}
+function openAnno(){
+  const box = $('anno'), Y = +TODAY.slice(0,4), M = +TODAY.slice(5,7)-1;
+  const ds = Object.keys(days).filter(d => d.startsWith(Y+'-') && d<=TODAY), on = ds.filter(d => sum(norm(days[d]))).length, ok = ds.filter(d => dayLevel(d)>=2).length;
+  const tot = ds.reduce((a,d) => a+sum(norm(days[d])), 0), info = el('p',{class:'muted', id:'anno-info'}, 'Tocca un giorno per vedere i minuti.');
+  const leg = $('cal-legend').cloneNode(true); leg.removeAttribute('id');
+  box.textContent = '';
+  box.append(
+    el('div',{class:'head'}, el('div',{}, el('div',{class:'eyebrow'}, 'Tutto l’anno'), el('h2',{}, String(Y)),
+      el('div',{class:'muted'}, on+(on===1 ? ' giorno' : ' giorni')+' di ascolto · '+ok+' col minimo · '+Math.round(tot/60)+' h')),
+      el('button',{type:'button', class:'x', 'aria-label':'Chiudi', onclick:closeAnno}, '×')),
+    el('div',{class:'mesi'}, ...MONTHS_EN.map((n,m) => el('div',{class:'mese'+(m===M ? ' cur' : '')}, el('div',{class:'mn'}, n.slice(0,3)), drawMonth(Y, m, false)))),
+    leg, info);
+  box.onclick = e => { const dt = e.target.dataset && e.target.dataset.d; if(!dt) return; const v = norm(days[dt]);
+    info.textContent = fmtDay(dt)+': '+sum(v)+'′'+(sum(v) ? ' · '+K.map(k => NAMES[k].toLowerCase()+' '+v[k]+'′').join(', ') : ''); };
+  box.hidden = false; box.scrollTop = 0;
+  const cur = box.querySelector('.mese.cur'); if(cur) cur.scrollIntoView({block:'nearest'});
+}
+function closeAnno(){ $('anno').hidden = true; }
+$('mese').onclick = openAnno;
+$('mese').onkeydown = e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openAnno(); } };
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('anno').hidden) closeAnno(); });
 function closePiano(){ $('piano').hidden = true; if(location.hash==='#piano') history.replaceState(null,'',location.pathname); }
 function renderFeed(){
   const box = $('pods'); box.textContent = ''; $('podsum').textContent = '';
@@ -1454,22 +1506,9 @@ function renderProgress(){
     wk.append(el('div',{class:'wd'+(r.dt===TODAY?' today':'')}, col, el('span',{}, r.n), el('span',{class:'mono'}, sum(r.v) ? sum(r.v)+'′' : '·')));
   });
 
-  // l'anno intero, da gennaio a dicembre: una colonna per settimana, dal lunedì (in alto) alla domenica; giorni e mesi in inglese
-  const Y = TODAY.slice(0,4), start = new Date(Y+'-01-01T12:00'); start.setDate(1-(start.getDay()+6)%7);
-  const W = Math.ceil((Math.round((new Date(Y+'-12-31T12:00')-start)/864e5)+1)/7), ht = $('heat'), hmo = $('heatm');
-  ht.textContent = ''; hmo.textContent = ''; ht.style.gridTemplateColumns = hmo.style.gridTemplateColumns = '9px repeat('+W+',minmax(0,1fr))';
-  ['M','T','W','T','F','S','S'].forEach(n => ht.append(el('b',{'aria-hidden':'true'}, n)));
-  ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((n,m) => {
-    const c = Math.floor(Math.round((new Date(Y+'-'+pad(m+1)+'-01T12:00')-start)/864e5)/7)+2, s = el('span',{}, n);
-    s.style.gridColumn = c+' / span '+Math.min(4, W+2-c); hmo.append(s);
-  });
-  for(let i=0;i<W*7;i++){
-    const d = new Date(start); d.setDate(d.getDate()+i); const dt = ymd(d), v = norm(days[dt]);
-    if(dt.slice(0,4)!==Y){ ht.append(el('span',{class:'out'})); continue; }
-    const g = dt===TODAY ? goal() : (v.g || 30);
-    const lvl = K.every(k => v[k]>=g) ? 3 : K.every(k => v[k]>=MIN) ? 2 : sum(v) ? 1 : 0;
-    ht.append(el('span',{class:(lvl ? 'h'+lvl : '')+(dt>TODAY?' fut':'')+(dt===TODAY?' now':''), title: fmtDay(dt)+': '+sum(v)+'′'}));
-  }
+  // questo mese, come un pezzo ingrandito della griglia dell'anno: l'ultimo quadratino è oggi
+  const Y = +TODAY.slice(0,4), M = +TODAY.slice(5,7)-1, cm = $('cal-mese');
+  $('h-mese').textContent = MONTHS_EN[M]+' '+Y; cm.textContent = ''; cm.append(drawMonth(Y, M, true));
 
   renderGame(s);
 
@@ -1541,9 +1580,10 @@ $('nosave').onclick = () => { go('guida'); setTimeout(() => $('h-set').scrollInt
 let jollyInfo = '';
 $('p-jolly').onclick = () => toast(jollyInfo, null, 9000);
 /* ---------- VERSIONE E AGGIORNAMENTO ---------- */
-const APP_VERSION = '2026.12.01-2';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
+const APP_VERSION = '2026.12.01-3';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
 // Novità in frasi semplici: la prima voce deve avere la stessa versione di APP_VERSION (lo controlla tools/check-app.js). In Guida se ne vedono le ultime tre.
 const NOVITA = [
+  ['2026.12.01-3', ['In Progressi c’è solo il mese in corso, con quadratini grandi e il numero del giorno: l’ultimo è oggi.', 'Tocca il riquadro per vedere tutto l’anno a tutto schermo, mese per mese; tocca un giorno per i suoi minuti.']],
   ['2026.12.01-2', ['In Progressi la griglia mostra tutto l’anno, da gennaio a dicembre, con giorni e mesi in inglese e colori più distinti.', 'Il report del mattino è in fondo a Oggi, sopra «Settimana e turno».', 'Parole: tolta la provenienza (Semplificato, Quotidiano, Tecnico).']],
   ['2026.12.01-1', ['Il ripasso delle parole è subito sotto il riquadro dei minuti, prima delle missioni.', 'In Progressi la griglia mostra 26 settimane con quadratini piccoli, una colonna per settimana.', 'Merryn: l’app propone solo gli episodi del lunedì.']],
   ['2026.11.23-1', ['Corretto un errore nelle traduzioni proposte: perdevano la «s» iniziale (uonare, uperare).']],
