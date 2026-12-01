@@ -247,13 +247,13 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
 .wd .col i{display:block;width:100%}
 .wd .col u{position:absolute;left:0;right:0;border-top:2px dashed var(--muted)}
 .wd.today{color:var(--fg);font-weight:700}
-.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:300px}
-.heat span{aspect-ratio:1;border-radius:6px;background:var(--surface2);max-width:100%}
+.heat{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.heat span{aspect-ratio:1;border-radius:2px;background:var(--surface2);max-width:100%}
 .heat .h1{background:color-mix(in srgb,var(--ok) 30%,var(--surface2))}
 .heat .h2{background:color-mix(in srgb,var(--ok) 65%,var(--surface2))}
 .heat .h3{background:var(--ok)}
 .heat .fut{opacity:.35}
-.heat .now{outline:2px solid var(--fg);outline-offset:1px}
+.heat .now{outline:1px solid var(--fg);outline-offset:1px}
 .legend{display:flex;gap:12px;font-size:.8rem;color:var(--muted);flex-wrap:wrap;align-items:center}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -441,6 +441,8 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
       </details>
     </section>
 
+    <a class="revlink" id="revlink" href="#parole" hidden><span id="revtext"></span><span>Apri</span></a>
+
     <section class="card dayq" id="dayq" aria-label="Missioni di oggi"></section>
 
     <section aria-labelledby="h-now" class="sec">
@@ -448,7 +450,6 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
       <div class="plist" id="now"></div>
     </section>
 
-    <a class="revlink" id="revlink" href="#parole" hidden><span id="revtext"></span><span>Apri</span></a>
 
     <details class="fold" id="setup">
       <summary><span>Settimana e turno</span><span class="sum" id="setupsum"></span></summary>
@@ -544,7 +545,7 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
     </section>
 
     <section class="card" aria-labelledby="h-heat">
-      <h2 id="h-heat">Ultime 5 settimane</h2>
+      <h2 id="h-heat">Ultime 26 settimane</h2>
       <div class="heat" id="heat"></div>
       <div class="legend"><span><i class="h1" style="background:color-mix(in srgb,var(--ok) 30%,var(--surface2))"></i>qualcosa</span><span><i style="background:color-mix(in srgb,var(--ok) 65%,var(--surface2))"></i>minimo (15′ per tipo)</span><span><i style="background:var(--ok)"></i>obiettivo</span></div>
     </section>
@@ -626,7 +627,7 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
           <p><span class="loc">Auto</span>Un episodio alla volta, finché non capisci l’80%. Se la tratta finisce prima, riprendi da lì; a fine episodio ricomincia dall’inizio. Quando lo chiudi passi al podcast dopo nella lista e prendi il suo episodio più recente adatto. Finita la lista, ricominci.</p>
           <ol>
             <li><a href="https://podcasts.apple.com/it/podcast/id730188152" target="_blank" rel="noopener">At The Money</a> (dentro il feed di Masters in Business): Barry Ritholtz e un ospite, spesso autore di un libro. Un tema di gestione del denaro a episodio, 13-26′. Spezzone: l’episodio intero.</li>
-            <li><a href="https://podcasts.apple.com/it/podcast/id1654809850" target="_blank" rel="noopener">Merryn Talks Money</a>, britannico. Lunedì intervista a un gestore (~36′), mercoledì serie o risposte agli ascoltatori (~22′), venerdì Markets Wrap con John Stepek (~20′; non viene più proposto). Spezzone: solo un episodio del mercoledì, intero (il venerdì c’è Stepek e non lo capisci). Se non ce n’è uno tra gli ultimi, l’app prende il più recente che non sia di venerdì.</li>
+            <li><a href="https://podcasts.apple.com/it/podcast/id1654809850" target="_blank" rel="noopener">Merryn Talks Money</a>, britannico. Lunedì intervista a un ospite, solo lei e l’ospite (36-48′); mercoledì serie o risposte agli ascoltatori e venerdì Markets Wrap con John Stepek: non vengono proposti, c’è la voce maschile che non capisci. Spezzone: solo un episodio del lunedì, intero. Se tra gli ultimi non c’è un lunedì, l’app prende il più recente che non sia di venerdì.</li>
             <li><a href="https://podcasts.apple.com/it/podcast/id1812469316" target="_blank" rel="noopener">Everybody’s Business</a>: chiacchierata tra Max Chafkin e Stacey Vanek Smith con giornalisti ospiti, una o due storie, 31-42′. Spezzone: i primi 15-20′ (la prima storia).</li>
             <li><a href="https://podcasts.apple.com/it/podcast/id1056200096" target="_blank" rel="noopener">Odd Lots</a>: Joe Weisenthal e Tracy Alloway con un esperto, un tema a puntata, 32-53′. Spezzone: i primi 15-20′. Tema più tecnico.</li>
             <li><a href="https://podcasts.apple.com/it/podcast/id1739582836" target="_blank" rel="noopener">Money Stuff</a>: Matt Levine e Katie Greifeld parlano di Wall Street e finanza con ironia (la colonna di Bloomberg Opinion in audio). Uscita il venerdì, 25-60′. Spezzone: i primi 15-20′.</li>
@@ -1453,10 +1454,10 @@ function renderProgress(){
     wk.append(el('div',{class:'wd'+(r.dt===TODAY?' today':'')}, col, el('span',{}, r.n), el('span',{class:'mono'}, sum(r.v) ? sum(r.v)+'′' : '·')));
   });
 
-  // cinque settimane
-  const ht = $('heat'); ht.textContent = '';
-  for(let i=0;i<35;i++){
-    const d = new Date(mon); d.setDate(d.getDate()-28+i); const dt = ymd(d), v = norm(days[dt]);
+  // 26 settimane: una colonna per settimana, dal lunedì (in alto) alla domenica
+  const ht = $('heat'), WEEKS_HEAT = 26; ht.textContent = '';
+  for(let i=0;i<WEEKS_HEAT*7;i++){
+    const d = new Date(mon); d.setDate(d.getDate()-(WEEKS_HEAT-1)*7+i); const dt = ymd(d), v = norm(days[dt]);
     const g = dt===TODAY ? goal() : (v.g || 30);
     const lvl = K.every(k => v[k]>=g) ? 3 : K.every(k => v[k]>=MIN) ? 2 : sum(v) ? 1 : 0;
     ht.append(el('span',{class:(lvl ? 'h'+lvl : '')+(dt>TODAY?' fut':'')+(dt===TODAY?' now':''), title: fmtDay(dt)+': '+sum(v)+'′'}));
@@ -1532,9 +1533,10 @@ $('nosave').onclick = () => { go('guida'); setTimeout(() => $('h-set').scrollInt
 let jollyInfo = '';
 $('p-jolly').onclick = () => toast(jollyInfo, null, 9000);
 /* ---------- VERSIONE E AGGIORNAMENTO ---------- */
-const APP_VERSION = '2026.11.23-1';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
+const APP_VERSION = '2026.12.01-1';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
 // Novità in frasi semplici: la prima voce deve avere la stessa versione di APP_VERSION (lo controlla tools/check-app.js). In Guida se ne vedono le ultime tre.
 const NOVITA = [
+  ['2026.12.01-1', ['Il ripasso delle parole è subito sotto il riquadro dei minuti, prima delle missioni.', 'In Progressi la griglia mostra 26 settimane con quadratini piccoli, una colonna per settimana.', 'Merryn: l’app propone solo gli episodi del lunedì.']],
   ['2026.11.23-1', ['Corretto un errore nelle traduzioni proposte: perdevano la «s» iniziale (uonare, uperare).']],
   ['2026.11.17-5', ['Merryn: l’app propone solo gli episodi del mercoledì (non quelli del venerdì con Stepek).']],
   ['2026.11.17-4', ['Le traduzioni proposte arrivano più pulite: senza virgolette, punti interrogativi e doppioni.']],
