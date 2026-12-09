@@ -982,7 +982,9 @@ function renderNow(){
     }
     if(k==='sem' && nextSeasonLabel(cur.label)){
       const ns = nextSeasonLabel(cur.label);       // salta alla stagione dopo (come nel Quotidiano); il blocco si corregge col tocco lungo
-      card.append(el('div',{class:'row'}, el('button',{type:'button', class:'ghost', onclick:()=>{ saveState({sem: Object.assign({}, cur, {label: ns, since: TODAY, comp: []})}, 'semplificato: stagione dopo → '+ns); toast('Ora: '+ns); }}, 'Stagione dopo')));
+      const bp = blockParts(cur.label);
+      card.append(el('div',{class:'ep mono'}, 'Stagione '+bp.s+' · episodi '+bp.a+'-'+bp.b),
+        el('div',{class:'row'}, el('button',{type:'button', class:'ghost', onclick:()=>{ saveState({sem: Object.assign({}, cur, {label: ns, since: TODAY, comp: []})}, 'semplificato: stagione dopo → '+ns); toast('Ora: '+ns); }}, 'Stagione dopo')));
     }
     if(k==='tec'){
       const tp = el('div',{class:'chips', role:'group', 'aria-label':'Podcast in corso'});
@@ -1584,9 +1586,10 @@ $('nosave').onclick = () => { go('guida'); setTimeout(() => $('h-set').scrollInt
 let jollyInfo = '';
 $('p-jolly').onclick = () => toast(jollyInfo, null, 9000);
 /* ---------- VERSIONE E AGGIORNAMENTO ---------- */
-const APP_VERSION = '2026.12.09-1';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
+const APP_VERSION = '2026.12.09-2';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
 // Novità in frasi semplici: la prima voce deve avere la stessa versione di APP_VERSION (lo controlla tools/check-app.js). In Guida se ne vedono le ultime tre.
 const NOVITA = [
+  ['2026.12.09-2', ['Semplificato: sotto lo spezzone c’è la riga «Stagione 2 · episodi 19-21», dello stesso colore e nella stessa posizione del Quotidiano.']],
   ['2026.12.09-1', ['Semplificato: a fine stagione (Peppa Pig ne ha 52 episodi) il blocco dopo passa da solo alla stagione successiva.', 'Nuovo tasto «Stagione dopo» sotto lo spezzone del Semplificato, come nel Quotidiano.']],
   ['2026.12.01-3', ['In Progressi c’è solo il mese in corso, con quadratini grandi e il numero del giorno: l’ultimo è oggi.', 'Tocca il riquadro per vedere tutto l’anno a tutto schermo, mese per mese; tocca un giorno per i suoi minuti.']],
   ['2026.12.01-2', ['In Progressi la griglia mostra tutto l’anno, da gennaio a dicembre, con giorni e mesi in inglese e colori più distinti.', 'Il report del mattino è in fondo a Oggi, sopra «Settimana e turno».', 'Parole: tolta la provenienza (Semplificato, Quotidiano, Tecnico).']],
