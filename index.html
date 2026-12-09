@@ -980,6 +980,10 @@ function renderNow(){
           el('button',{type:'button', class:'ghost', disabled: q.e>1 ? null : '', onclick:()=>setQ({e:q.e-1, min:0}, 'quotidiano: torno a S'+q.s+' E'+(q.e-1))}, 'Episodio prima'),
           el('button',{type:'button', class:'ghost', onclick:()=>setQ({s:q.s+1, e:1, min:0}, 'quotidiano: stagione '+(q.s+1))}, 'Stagione dopo')));
     }
+    if(k==='sem' && nextSeasonLabel(cur.label)){
+      const ns = nextSeasonLabel(cur.label);       // salta alla stagione dopo (come nel Quotidiano); il blocco si corregge col tocco lungo
+      card.append(el('div',{class:'row'}, el('button',{type:'button', class:'ghost', onclick:()=>{ saveState({sem: Object.assign({}, cur, {label: ns, since: TODAY, comp: []})}, 'semplificato: stagione dopo → '+ns); toast('Ora: '+ns); }}, 'Stagione dopo')));
+    }
     if(k==='tec'){
       const tp = el('div',{class:'chips', role:'group', 'aria-label':'Podcast in corso'});
       TOPICS.forEach(x => tp.append(el('button',{type:'button','aria-pressed': String(cur.topic===x), onclick:()=>saveState({tec:Object.assign({},cur,{topic:x})}, 'podcast in corso: '+x)}, x)));
@@ -1580,9 +1584,10 @@ $('nosave').onclick = () => { go('guida'); setTimeout(() => $('h-set').scrollInt
 let jollyInfo = '';
 $('p-jolly').onclick = () => toast(jollyInfo, null, 9000);
 /* ---------- VERSIONE E AGGIORNAMENTO ---------- */
-const APP_VERSION = '2026.12.01-3';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
+const APP_VERSION = '2026.12.09-1';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
 // Novità in frasi semplici: la prima voce deve avere la stessa versione di APP_VERSION (lo controlla tools/check-app.js). In Guida se ne vedono le ultime tre.
 const NOVITA = [
+  ['2026.12.09-1', ['Semplificato: a fine stagione (Peppa Pig ne ha 52 episodi) il blocco dopo passa da solo alla stagione successiva.', 'Nuovo tasto «Stagione dopo» sotto lo spezzone del Semplificato, come nel Quotidiano.']],
   ['2026.12.01-3', ['In Progressi c’è solo il mese in corso, con quadratini grandi e il numero del giorno: l’ultimo è oggi.', 'Tocca il riquadro per vedere tutto l’anno a tutto schermo, mese per mese; tocca un giorno per i suoi minuti.']],
   ['2026.12.01-2', ['In Progressi la griglia mostra tutto l’anno, da gennaio a dicembre, con giorni e mesi in inglese e colori più distinti.', 'Il report del mattino è in fondo a Oggi, sopra «Settimana e turno».', 'Parole: tolta la provenienza (Semplificato, Quotidiano, Tecnico).']],
   ['2026.12.01-1', ['Il ripasso delle parole è subito sotto il riquadro dei minuti, prima delle missioni.', 'In Progressi la griglia mostra 26 settimane con quadratini piccoli, una colonna per settimana.', 'Merryn: l’app propone solo gli episodi del lunedì.']],

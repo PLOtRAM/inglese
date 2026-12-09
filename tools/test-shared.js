@@ -161,6 +161,13 @@ assert.equal(S.nextBlockLabel('Peppa Pig (~5′)'), 'Peppa Pig, stagione 1, epis
 assert.equal(S.nextBlockLabel('Peppa Pig, stagione 1, episodi 6-4'), 'Peppa Pig, stagione 1, episodi 1-3');          // blocco impossibile: si riparte dal punto di partenza
 assert.equal(S.nextBlockLabel(''), '');
 assert.equal(S.nextBlockLabel(undefined), '');
+// fine stagione: Peppa Pig ha 52 episodi per stagione
+assert.equal(S.nextBlockLabel('Peppa Pig, stagione 1, episodi 49-51 (~15′)'), 'Peppa Pig, stagione 1, episodi 52-52 (~5′)');   // ultimo blocco accorciato
+assert.equal(S.nextBlockLabel('Peppa Pig, stagione 1, episodi 52-52 (~5′)'), 'Peppa Pig, stagione 2, episodi 1-3 (~15′)');       // si passa alla stagione dopo
+assert.equal(S.nextBlockLabel('Peppa Pig, stagione 1, episodi 55-57'), 'Peppa Pig, stagione 2, episodi 1-3');                     // già oltre la fine: stagione dopo
+assert.equal(S.nextBlockLabel('Bluey, stagione 1, episodi 50-52'), 'Bluey, stagione 1, episodi 53-55');                           // altre serie: nessun limite
+assert.equal(S.nextSeasonLabel('Peppa Pig, stagione 2, episodi 16-18 (~15′)'), 'Peppa Pig, stagione 3, episodi 1-3 (~15′)');
+assert.equal(S.nextSeasonLabel('Peppa Pig (~5′)'), '');
 
 // levelOf: soglie in ore, sul totale in minuti
 assert.equal(S.levelOf(0), 0); assert.equal(S.levelOf(179), 0); assert.equal(S.levelOf(180), 1); assert.equal(S.levelOf(600), 2);

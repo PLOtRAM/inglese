@@ -145,12 +145,23 @@ const levelOf = totalMin => { let li = 0; LEVELS.forEach((l, i) => { if(totalMin
 // Semplificato a blocchi: «Peppa Pig, stagione 1, episodi 4-6 (~15′)». Il blocco si legge dal testo, così se lo correggi a mano il prossimo riparte da lì.
 // Il blocco cambia solo quando chiudi all'80%, non con i minuti: il Semplificato si ripete finché non lo capisci.
 const BLOCK_RE = /^(.*?),\s*stagione\s+(\d+),\s*episodi\s+(\d+)\s*[-–]\s*(\d+)\s*(\(~\s*\d+\s*′?\))?\s*$/i;
+// Episodi per stagione: Peppa Pig ne ha 52 nelle stagioni 1 e 2 (Wikipedia). Altre serie: nessun limite noto, il blocco continua.
+// shortcut: 52 per ogni stagione di Peppa (la 7 ne ha di più), se serve si corregge a mano il blocco.
+const BLOCK_N = 3;            // un blocco = 3 episodi: si usa all'inizio di una stagione nuova
+const seasonLen = name => /peppa/i.test(name) ? 52 : Infinity;
+const mkBlock = (name, s, a, b, perEp) => name+', stagione '+s+', episodi '+a+'-'+b+(perEp ? ' (~'+Math.round(perEp*(b-a+1))+'′)' : '');
+const blockParts = label => { const m = BLOCK_RE.exec((label || '').trim()); if(!m) return null; const a = +m[3], b = +m[4], n = b - a + 1; return n >= 1 ? {name:m[1], s:+m[2], a, b, n, len:seasonLen(m[1]), perEp: m[5] ? +/\d+/.exec(m[5])[0] / n : 0} : null; };
 function nextBlockLabel(label){
-  const l = (label || '').trim(), m = BLOCK_RE.exec(l);
-  if(m){ const a = +m[3], b = +m[4], n = b - a + 1; if(n >= 1) return m[1]+', stagione '+m[2]+', episodi '+(b+1)+'-'+(b+n)+(m[5] ? ' '+m[5] : ''); }
+  const l = (label || '').trim(), p = blockParts(l);
+  if(p){
+    if(p.b >= p.len) return mkBlock(p.name, p.s+1, 1, BLOCK_N, p.perEp);                     // fine stagione: si riparte dalla successiva
+    return mkBlock(p.name, p.s, p.b+1, Math.min(p.b+p.n, p.len), p.perEp);                    // l'ultimo blocco si ferma all'ultimo episodio
+  }
   const name = (l.split(/\s·|[,(]/)[0] || '').trim();
   return name ? name+', stagione 1, episodi 1-3' : '';      // prima volta: un punto di partenza da correggere
 }
+// Tasto «Stagione dopo»: stesso blocco di partenza della stagione successiva (vuoto se il testo non è un blocco)
+const nextSeasonLabel = label => { const p = blockParts(label); return p ? mkBlock(p.name, p.s+1, 1, BLOCK_N, p.perEp) : ''; };
 
 // Ritmo: minuti di questa settimana (da lunedì a ieri) contro gli stessi giorni della settimana scorsa. Oggi non conta: non è finito.
 // Niente da mostrare di lunedì (nessun giorno finito) né se la settimana scorsa è vuota.
@@ -247,4 +258,4 @@ function achieve(days, state, today, goalToday){
   return {vals, earned, week: weekMissions(cur), weekGold: gold(cur)};
 }
 
-if(typeof module!=='undefined') module.exports = {dayQuests, DAY_QUESTS, FULL_BONUS, minsOf, streakOf, EP_LEN, advanceEp, paceOf, nextBlockLabel, LEVELS, levelOf, TRACKS, WEEK_GOALS, weekMissions, achieve, quoLabel, K, NAMES, TOPICS, nextTopic, ymd, mondayOf, WEEKS, dayPlan, planOf, pickEpIn, cleanMeanings, epTitle, epLabel, dueOf, senses, srs, fuzzIvl, fuzzSeed};
+if(typeof module!=='undefined') module.exports = {dayQuests, DAY_QUESTS, FULL_BONUS, minsOf, streakOf, EP_LEN, advanceEp, paceOf, nextBlockLabel, nextSeasonLabel, LEVELS, levelOf, TRACKS, WEEK_GOALS, weekMissions, achieve, quoLabel, K, NAMES, TOPICS, nextTopic, ymd, mondayOf, WEEKS, dayPlan, planOf, pickEpIn, cleanMeanings, epTitle, epLabel, dueOf, senses, srs, fuzzIvl, fuzzSeed};
