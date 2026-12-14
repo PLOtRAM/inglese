@@ -104,6 +104,8 @@ function srs(w, step, g, late, f){
   if(g===3 || step>=1) return {ivl: ivl ? (g===3 ? ivl+1 : ivl) : (g===3 ? fuzzIvl(4, 1, f) : 1), ease, lapses, again:false};      // dopo un errore Facile dà un giorno in più (come Anki)
   return {ivl, ease, lapses, again:true, step:1};
 }
+// Parola difficile (in Anki «leech»): dimenticata spesso o con ease al minimo. Ha un aggancio di memoria (campo hook).
+const isLeech = w => (w.lapses||0)>=4 || (w.ease||2.5)<=1.5;
 // Parole da ripassare in una certa data
 const dueOf = (words, today) => (words || []).filter(w => w.t && !w.got && (!w.due || w.due<=today));
 
@@ -258,4 +260,4 @@ function achieve(days, state, today, goalToday){
   return {vals, earned, week: weekMissions(cur), weekGold: gold(cur)};
 }
 
-if(typeof module!=='undefined') module.exports = {dayQuests, DAY_QUESTS, FULL_BONUS, minsOf, streakOf, EP_LEN, advanceEp, paceOf, nextBlockLabel, nextSeasonLabel, blockParts, LEVELS, levelOf, TRACKS, WEEK_GOALS, weekMissions, achieve, quoLabel, K, NAMES, TOPICS, nextTopic, ymd, mondayOf, WEEKS, dayPlan, planOf, pickEpIn, cleanMeanings, epTitle, epLabel, dueOf, senses, srs, fuzzIvl, fuzzSeed};
+if(typeof module!=='undefined') module.exports = {dayQuests, DAY_QUESTS, FULL_BONUS, minsOf, streakOf, EP_LEN, advanceEp, paceOf, nextBlockLabel, nextSeasonLabel, blockParts, LEVELS, levelOf, TRACKS, WEEK_GOALS, weekMissions, achieve, quoLabel, K, NAMES, TOPICS, nextTopic, ymd, mondayOf, WEEKS, dayPlan, planOf, pickEpIn, cleanMeanings, epTitle, epLabel, dueOf, senses, isLeech, srs, fuzzIvl, fuzzSeed};

@@ -176,6 +176,7 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
 .fc-t .sens{justify-items:center;text-align:center;margin-top:8px}
 .fc-t .exm{border:0;padding:0;margin:0}
 #w-autonote button{margin:4px 6px 0 0}
+.hook{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--gold);background:var(--surface2);border-radius:8px;text-align:left;font-size:.93rem;line-height:1.4}
 .chips button.t-sem[aria-pressed=true]{background:var(--sem);border-color:var(--sem)}
 .chips button.t-quo[aria-pressed=true]{background:var(--quo);border-color:var(--quo)}
 .chips button.t-tec[aria-pressed=true]{background:var(--tec);border-color:var(--tec)}
@@ -507,6 +508,7 @@ tr.is-today td{font-weight:700;background:color-mix(in srgb,var(--gold) 12%,tran
         <label>Parola in inglese<input type="text" id="w-word" placeholder="es. mortgage" autocomplete="off" autocapitalize="off"></label>
         <label>Traduzione<input type="text" id="w-tr" placeholder="più significati separati da ;" autocomplete="off"></label>
         <label class="full">Esempio<textarea id="w-ex" rows="2" placeholder="una riga per esempio: frase in inglese | traduzione"></textarea></label>
+        <label class="full">Aggancio per ricordarla (facoltativo)<textarea id="w-hook" rows="2" placeholder="un’immagine, un suono, una parola italiana simile"></textarea></label>
         <div class="row full">
           <button type="submit" class="btn solid" id="w-save">Aggiungi parola</button>
           <button type="button" class="btn" id="w-auto">Proponi traduzione ed esempio</button>
@@ -1181,7 +1183,7 @@ function renderQuiz(){
   }
   const w = ws.find(x => x.id===quiz.queue[0]), step = quiz.steps[w.id];
   box.append(el('div',{class:'hint mono'}, quiz.queue.length+' rimaste · '+quiz.done+' fatte'),
-    el('div',{class:'fc'}, el('div',{class:'fc-w'}, revIt ? senses(w).meanings.join(' · ') : w.w), quiz.shown ? el('div',{class:'fc-t'}, revIt ? w.w : null, revIt ? renderSenses(w, 'ex') : renderSenses(w)) : null,
+    el('div',{class:'fc'}, isLeech(w) ? el('span',{class:'loc'}, 'Parola difficile') : null, el('div',{class:'fc-w'}, revIt ? senses(w).meanings.join(' · ') : w.w), quiz.shown ? el('div',{class:'fc-t'}, revIt ? w.w : null, revIt ? renderSenses(w, 'ex') : renderSenses(w), w.hook ? el('p',{class:'hook'}, w.hook) : isLeech(w) ? el('p',{class:'hint'}, 'Non ha ancora un aggancio: in elenco tocca «Modifica» e scrivine uno.') : null) : null,
       canSpeak && (!revIt || quiz.shown) ? el('button',{type:'button', class:'ghost', onclick:()=>speak(w.w)}, 'Ascolta') : null));
   if(!quiz.shown) box.append(el('button',{type:'button', class:'show', onclick:()=>{ quiz.shown = true; renderQuiz(); }}, 'Mostra la risposta'));
   else {
@@ -1322,7 +1324,8 @@ function renderWords(){
         ...w.maybe.map(s => el('button',{type:'button', onclick:()=>fixWord(w.id, s)}, s)),
         el('button',{type:'button', onclick:()=>{ put(all.map(x => { if(x.id!==w.id) return x; const o = Object.assign({}, x, {chk:1}); delete o.maybe; return o; }), 'ortografia confermata: '+w.w); autoPropose(w.id, w.w); }}, 'È giusta così'))) : null,
       tr,
-      el('div',{class:'meta'}, el('span',{}, fmtDay(w.date)),
+      w.hook && !hideTr ? el('p',{class:'hook'}, w.hook) : null,
+      el('div',{class:'meta'}, isLeech(w) && !w.got ? el('span',{class:'loc'}, 'difficile') : null, el('span',{}, fmtDay(w.date)),
         w.t && !w.got ? el('span',{}, !w.due ? '· nuova' : w.due<=TODAY ? '· da ripassare oggi' : '· ripasso tra '+fmtIvl(daysBetween(TODAY,w.due))) : null,
         el('div',{class:'acts'},
           el('button',{type:'button', onclick:()=>{ put(all.map(x => x.id===w.id ? Object.assign({},x,{got:!x.got}) : x), (w.got ? 'parola rimessa nel ripasso: ' : 'parola segnata come saputa: ')+w.w); if(!w.got) toast('“'+w.w+'” imparata: esce dal ripasso'); }}, w.got ? 'Rimetti nel ripasso' : 'La so già'),
@@ -1332,23 +1335,23 @@ function renderWords(){
   });
 }
 function startEdit(w){
-  editId = w.id; $('w-word').value = w.w; $('w-tr').value = w.t; $('w-ex').value = w.ex || ''; $('w-autonote').hidden = true; renderWords();
+  editId = w.id; $('w-word').value = w.w; $('w-tr').value = w.t; $('w-ex').value = w.ex || ''; $('w-hook').value = w.hook || ''; $('w-autonote').hidden = true; renderWords();
   $('w-save').textContent = 'Salva modifiche'; $('w-cancel').hidden = false; $('h-addw').textContent = 'Modifica parola';
   $('h-addw').scrollIntoView({block:'start'}); (w.t ? $('w-word') : $('w-tr')).focus();
 }
 function endEdit(){
-  editId = null; $('w-word').value = ''; $('w-tr').value = ''; $('w-ex').value = ''; $('w-autonote').hidden = true;
+  editId = null; $('w-word').value = ''; $('w-tr').value = ''; $('w-ex').value = ''; $('w-hook').value = ''; $('w-autonote').hidden = true;
   $('w-save').textContent = 'Aggiungi parola'; $('w-cancel').hidden = true; $('h-addw').textContent = 'Nuova parola';
 }
 $('w-cancel').onclick = () => { endEdit(); renderWords(); };
 $('wform').onsubmit = e => {
   e.preventDefault();
-  const w = $('w-word').value.trim(), t = $('w-tr').value.trim(), ex = $('w-ex').value.trim();
+  const w = $('w-word').value.trim(), t = $('w-tr').value.trim(), ex = $('w-ex').value.trim(), hook = $('w-hook').value.trim();
   if(!w) return $('w-word').focus();
   let ws = wordsOf();
   const id = editId || Date.now().toString(36);
-  if(editId) ws = ws.map(x => { if(x.id!==editId) return x; const o = Object.assign({}, x, {w, t, ex}); delete o.maybe; if(t) delete o.prop; return o; });      // l'hai riscritta tu: i vecchi suggerimenti non valgono più
-  else ws = ws.slice(-499).concat({id, w, t, ex, date: TODAY, got:false});
+  if(editId) ws = ws.map(x => { if(x.id!==editId) return x; const o = Object.assign({}, x, {w, t, ex, hook}); if(!hook) delete o.hook; delete o.maybe; if(t) delete o.prop; return o; });      // l'hai riscritta tu: i vecchi suggerimenti non valgono più
+  else ws = ws.slice(-499).concat({id, w, t, ex, ...(hook && {hook}), date: TODAY, got:false});
   const edited = !!editId; endEdit();
   saveState({words: ws}, (edited ? 'parola modificata: ' : 'parola aggiunta: ')+w+(t ? ' = '+t : '')); if(document.activeElement) document.activeElement.blur();
   if(!t) autoCheck(id, w);      // senza traduzione: controllo la scrittura e cerco la traduzione, da controllare nell'elenco
@@ -1586,9 +1589,10 @@ $('nosave').onclick = () => { go('guida'); setTimeout(() => $('h-set').scrollInt
 let jollyInfo = '';
 $('p-jolly').onclick = () => toast(jollyInfo, null, 9000);
 /* ---------- VERSIONE E AGGIORNAMENTO ---------- */
-const APP_VERSION = '2026.12.09-2';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
+const APP_VERSION = '2026.12.14-1';      // da cambiare a ogni pubblicazione: in Guida si vede subito se il telefono ha l'ultima
 // Novità in frasi semplici: la prima voce deve avere la stessa versione di APP_VERSION (lo controlla tools/check-app.js). In Guida se ne vedono le ultime tre.
 const NOVITA = [
+  ['2026.12.14-1', ['Parole difficili: hanno un’etichetta e un aggancio di memoria, che compare dopo la risposta nel ripasso e nell’elenco.', 'In «Modifica» puoi scrivere o cambiare l’aggancio di ogni parola.']],
   ['2026.12.09-2', ['Semplificato: sotto lo spezzone c’è la riga «Stagione 2 · episodi 19-21», dello stesso colore e nella stessa posizione del Quotidiano.']],
   ['2026.12.09-1', ['Semplificato: a fine stagione (Peppa Pig ne ha 52 episodi) il blocco dopo passa da solo alla stagione successiva.', 'Nuovo tasto «Stagione dopo» sotto lo spezzone del Semplificato, come nel Quotidiano.']],
   ['2026.12.01-3', ['In Progressi c’è solo il mese in corso, con quadratini grandi e il numero del giorno: l’ultimo è oggi.', 'Tocca il riquadro per vedere tutto l’anno a tutto schermo, mese per mese; tocca un giorno per i suoi minuti.']],

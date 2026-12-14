@@ -173,4 +173,8 @@ assert.equal(S.nextSeasonLabel('Peppa Pig (~5′)'), '');
 assert.equal(S.levelOf(0), 0); assert.equal(S.levelOf(179), 0); assert.equal(S.levelOf(180), 1); assert.equal(S.levelOf(600), 2);
 assert.equal(S.levelOf(500*60), S.LEVELS.length - 1); assert.equal(S.levelOf(99999*60), S.LEVELS.length - 1);
 
+// isLeech: 4 ricadute oppure ease al minimo; una parola nuova no
+assert.equal(S.isLeech({lapses:4, ease:2.5}), true); assert.equal(S.isLeech({lapses:0, ease:1.3}), true);
+assert.equal(S.isLeech({lapses:2, ease:1.65}), false); assert.equal(S.isLeech({}), false);
+
 console.log('shared.js: tutto a posto');
